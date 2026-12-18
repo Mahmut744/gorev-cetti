@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "deneme",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["deneme.js"],
+      "port": 4211
+    }
+  ]
+}

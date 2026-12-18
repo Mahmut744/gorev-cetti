@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tayga Görev Sohbeti</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<main id="giris" hidden>
+  <form id="girisForm">
+    <img src="logo.png" alt="" width="56">
+    <h1>Tayga Group</h1>
+    <p id="girisAciklama"></p>
+    <label>Adınız <input name="ad" autocomplete="username" required maxlength="40"></label>
+    <label>Şifre <input name="sifre" type="password" required minlength="6"></label>
+    <p class="hata" role="alert"></p>
+    <button class="dolu"></button>
+  </form>
+</main>
+
+<div id="yeniGorevler" role="alert"></div>
+<div id="uygulama" data-bolum="sohbet" hidden>
+  <nav id="kisiler" aria-label="Sohbetler">
+    <header><img src="logo.png" alt="" width="30"><b>Tayga Group</b></header>
+    <div id="kanalListesi"></div>
+    <footer id="benAlani"></footer>
+  </nav>
+  <section id="sohbet" aria-label="Sohbet">
+    <header><div><h1 id="kanalAdi"></h1><p id="kanalBilgi"></p></div><button id="izinDugmesi" hidden>Kimler görebilir</button></header>
+    <div id="mesajlar" tabindex="0"></div>
+    <p id="kapali" hidden>Bu görev bitti, chat kapandı. Mesajlar ve dosyalar burada durur.</p>
+    <form id="yazma">
+      <ul id="kisiSec" role="listbox" aria-label="Kişi seçin" hidden></ul>
+      <button type="button" id="oneri" hidden></button>
+      <div id="gorevAlani" hidden>
+        <p id="gorecekler"></p>
+        <label>Son teslim (isteğe bağlı) <input type="datetime-local" id="gorevSon"></label>
+      </div>
+      <ul id="ekler" class="dosyalar"></ul>
+      <textarea id="metin" rows="1" maxlength="4000" aria-label="Mesaj" aria-controls="kisiSec"></textarea>
+      <div class="araclar">
+        <button type="button" id="dosyaEkle">Dosya ekle</button>
+        <button type="button" id="gorevAc">Görev ver</button>
+        <button class="dolu" id="gonder">Gönder</button>
+      </div>
+      <input type="file" id="dosyaSec" multiple hidden>
+    </form>
+  </section>
+  <aside id="gorevler" aria-label="Görevler">
+    <header><h2>Görevler</h2>
+      <div class="secim" role="group" aria-label="Hangi görevler">
+        <button data-taraf="alan" aria-pressed="true"></button><button data-taraf="veren" aria-pressed="false"></button>
+      </div>
+    </header>
+    <div id="gorevListesi"></div>
+  </aside>
+  <div id="altMenu">
+    <button data-git="kisiler">Kişiler</button><button data-git="sohbet">Sohbet</button><button data-git="gorevler">Görevler</button>
+  </div>
+</div>
+<dialog id="pencere"></dialog>
+<div id="bildirimler" role="status"></div>
+<script src="tarih.js"></script>
+<script src="uygulama.js"></script>
+</body>
+</html>
